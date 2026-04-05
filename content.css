@@ -1,0 +1,80 @@
+/* Sign Panel Base */
+.sign-panel{position:fixed;background:linear-gradient(180deg,#1a1a1a,#0d0d0d);border:2px solid #FF0000;border-radius:16px;z-index:9999999;box-shadow:0 8px 32px rgba(255,0,0,.3);font-family:'Roboto','Segoe UI',sans-serif;overflow:hidden;transition:all .3s}
+.sign-panel.position-right{top:80px;right:20px;width:320px}
+.sign-panel.position-left{top:80px;left:20px;width:320px}
+.sign-panel.position-bottom{bottom:100px;left:50%;transform:translateX(-50%);width:480px}
+.sign-panel.size-small .sign-display{min-height:120px}
+.sign-panel.size-small .current-sign{font-size:48px}
+.sign-panel.size-large .sign-display{min-height:200px}
+.sign-panel.size-large .current-sign{font-size:80px}
+
+/* Header */
+.sign-panel-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(90deg,#FF0000,#CC0000);cursor:move}
+.sign-panel-title{display:flex;align-items:center;gap:8px;color:#fff;font-size:14px;font-weight:600}
+.sign-panel-title-icon{font-size:20px;animation:wave 1.5s infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(15deg)}75%{transform:rotate(-15deg)}}
+.sign-panel-controls{display:flex;gap:5px}
+.sign-panel-btn{width:28px;height:28px;border:none;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}
+.sign-panel-btn:hover{background:rgba(255,255,255,.4);transform:scale(1.1)}
+
+/* Queue Status - NEW */
+.queue-status{padding:8px 14px;background:#111;border-bottom:1px solid #333;display:flex;flex-direction:column;gap:6px}
+.queue-info{display:flex;align-items:center;gap:10px;font-size:12px}
+.queue-label{color:#888}
+.queue-count{font-weight:700;font-size:16px;min-width:30px;transition:color .3s}
+.queue-mode{font-size:10px;padding:3px 8px;border-radius:10px;background:#2ECC71;color:#000;font-weight:600}
+.queue-bar{height:4px;background:#333;border-radius:2px;overflow:hidden}
+.queue-fill{height:100%;background:#2ECC71;transition:all .3s;border-radius:2px}
+
+/* Sign Display */
+.sign-display{padding:16px;min-height:160px;display:flex;align-items:center;justify-content:center;background:#0a0a0a}
+.sign-main{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.current-sign{font-size:64px;line-height:1.1;margin-bottom:8px;animation:signPop .25s ease}
+@keyframes signPop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.current-word{font-size:22px;font-weight:700;color:#FF0000;text-transform:uppercase;letter-spacing:2px;padding:6px 14px;background:rgba(255,0,0,.15);border-radius:8px;border:1px solid rgba(255,0,0,.3);margin-bottom:8px}
+.sign-info{display:flex;gap:8px;align-items:center}
+.cat-badge{font-size:10px;padding:3px 10px;background:rgba(255,255,255,.1);border-radius:12px;color:#aaa;text-transform:uppercase}
+.speed-badge{font-size:10px;padding:3px 10px;background:rgba(255,107,107,.2);border-radius:12px;color:#FF6B6B}
+
+/* Fingerspell */
+.fingerspell-row{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.fs-letter{display:flex;flex-direction:column;align-items:center;padding:4px 6px;background:rgba(255,255,255,.05);border-radius:6px;min-width:32px}
+.fs-sign{font-size:22px}
+.fs-char{font-size:11px;color:#FF0000;font-weight:700;margin-top:2px}
+
+/* Caption Display */
+.caption-display{padding:10px 14px;background:#151515;border-top:1px solid #333}
+.caption-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.caption-label{font-size:9px;color:#666;text-transform:uppercase;letter-spacing:1px}
+.caption-progress{font-size:10px;color:#FF0000;font-weight:600}
+.caption-text{font-size:13px;color:#ddd;line-height:1.5;min-height:20px}
+.caption-word{display:inline-block;padding:2px 4px;margin:2px;border-radius:4px;transition:all .2s}
+.caption-word.active{background:#FF0000;color:#fff;transform:scale(1.15);font-weight:600}
+.caption-word.done{color:#555;text-decoration:line-through}
+
+/* Upcoming Section */
+.upcoming-section{padding:8px 14px;background:#0d0d0d;border-top:1px solid #222;font-size:11px;display:flex;align-items:center;gap:8px}
+.upcoming-label{color:#666}
+.upcoming-list{color:#888;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Status */
+.sign-status{text-align:center;color:#666}
+.sign-status-icon{font-size:36px;margin-bottom:8px;opacity:.6;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.8;transform:scale(1.05)}}
+.sign-status-text{font-size:12px;line-height:1.4}
+
+/* Toast */
+.sign-toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:12px 24px;border-radius:12px;border:2px solid #FF0000;font-size:14px;z-index:99999999;animation:toastIn .4s ease;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(30px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* Minimized */
+.sign-panel.minimized .queue-status,
+.sign-panel.minimized .sign-display,
+.sign-panel.minimized .caption-display,
+.sign-panel.minimized .upcoming-section{display:none}
+.sign-panel.minimized{width:auto!important}
+.sign-panel.minimized .sign-panel-header{border-radius:12px}
+
+/* Fullscreen hide */
+:fullscreen .sign-panel,:-webkit-full-screen .sign-panel{opacity:.3}
+:fullscreen .sign-panel:hover,:-webkit-full-screen .sign-panel:hover{opacity:1}

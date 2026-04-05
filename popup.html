@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Sign Language Translator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🤟</span>
+        <div class="logo-text">
+          <h1>Sign Language</h1>
+          <span class="subtitle">YouTube Translator</span>
+        </div>
+      </div>
+      <span class="version">v2.0</span>
+    </header>
+
+    <div class="language-section">
+      <h3>🌍 Select Your Sign Language</h3>
+      <div class="language-grid" id="languageGrid"></div>
+    </div>
+
+    <div class="status-card" id="statusCard">
+      <div class="status-icon" id="statusIcon">⏸️</div>
+      <div class="status-info">
+        <span class="status-label">Translation Status</span>
+        <span class="status-value" id="statusValue">Inactive</span>
+        <span class="status-language" id="statusLanguage">No language selected</span>
+      </div>
+    </div>
+
+    <div class="toggle-section">
+      <label class="toggle-label">Enable Translation</label>
+      <label class="switch">
+        <input type="checkbox" id="mainToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="settings-accordion">
+      <button class="accordion-btn" id="settingsToggle">⚙️ Settings <span class="accordion-icon">▼</span></button>
+      <div class="accordion-content" id="settingsContent">
+        <div class="setting-item">
+          <label>Panel Position</label>
+          <select id="panelPosition">
+            <option value="right">Right Side</option>
+            <option value="left">Left Side</option>
+            <option value="bottom">Bottom</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label>Sign Speed</label>
+          <div class="speed-control">
+            <input type="range" id="signSpeed" min="500" max="3000" value="1500" step="100">
+            <span id="speedValue">1.5s</span>
+          </div>
+        </div>
+        <div class="setting-item">
+          <label>Panel Size</label>
+          <select id="panelSize">
+            <option value="small">Small</option>
+            <option value="medium" selected>Medium</option>
+            <option value="large">Large</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label>Show Word Labels</label>
+          <label class="switch small"><input type="checkbox" id="showLabels" checked><span class="slider"></span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="instructions">
+      <h3>📖 How to Use</h3>
+      <ol>
+        <li><strong>Select</strong> your sign language above</li>
+        <li><strong>Enable</strong> translation with the toggle</li>
+        <li>Go to any <strong>YouTube video</strong></li>
+        <li>Turn on <strong>captions (CC)</strong></li>
+        <li>Watch signs appear!</li>
+      </ol>
+    </div>
+
+    <div class="stats-section">
+      <div class="stat-card"><span class="stat-icon">🗣️</span><span class="stat-value">15</span><span class="stat-label">Languages</span></div>
+      <div class="stat-card"><span class="stat-icon">🤟</span><span class="stat-value">200+</span><span class="stat-label">Signs</span></div>
+      <div class="stat-card"><span class="stat-icon">🌍</span><span class="stat-value">Global</span><span class="stat-label">Coverage</span></div>
+    </div>
+
+    <footer class="footer">
+      <p>Making YouTube accessible for Deaf communities worldwide 🌍🤟</p>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
